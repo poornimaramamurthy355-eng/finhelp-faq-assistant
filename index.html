@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinHelp – Financial Help-Centre Assistant</title>
+  <meta name="description" content="FinHelp is a demo help-centre assistant that answers questions from a small sample FAQ using keyword matching." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ========== Header ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" data-testid="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <div>
+          <p class="brand-name">FinHelp</p>
+          <p class="brand-tagline">Financial Help-Centre Assistant</p>
+        </div>
+      </div>
+      <span class="header-pill" data-testid="header-demo-pill">Demo prototype</span>
+    </div>
+  </header>
+
+  <!-- ========== Disclaimer ========== -->
+  <div class="container">
+    <div class="disclaimer" role="note" data-testid="demo-disclaimer-banner">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <p>
+        <strong>Illustrative demo content only.</strong>
+        No official help-centre documents were supplied. All answers are sample FAQ text, not verified financial instructions.
+        FinHelp cannot give financial advice or perform transactions.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========== Main layout ========== -->
+  <main class="container layout">
+    <!-- Chat panel -->
+    <section class="chat-panel" aria-label="FinHelp chat">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <span class="bot-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <div>
+            <h1 class="chat-title">FinHelp Assistant</h1>
+            <p class="chat-status" data-testid="chat-status"><span class="status-dot" aria-hidden="true"></span>Answers from 15 sample FAQs</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="clear-chat-btn" data-testid="clear-chat-btn" aria-label="Clear chat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          <span>Clear chat</span>
+        </button>
+      </div>
+
+      <div class="chat-transcript" id="chat-transcript" data-testid="chat-transcript" aria-live="polite" aria-label="Conversation"></div>
+
+      <div class="suggestions" aria-label="Suggested questions">
+        <p class="suggestions-label">Suggested questions</p>
+        <div class="chip-row" id="suggestion-chips" data-testid="suggestion-chips"></div>
+      </div>
+
+      <form class="chat-form" id="chat-form" data-testid="chat-form" autocomplete="off">
+        <label for="chat-input" class="visually-hidden">Type your question</label>
+        <input type="text" id="chat-input" class="chat-input" data-testid="chat-input" placeholder="Ask about mock accounts, receipts or navigation…" maxlength="200" />
+        <button type="submit" class="btn btn-primary" id="send-btn" data-testid="send-button" aria-label="Send question">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <section class="card" aria-labelledby="demo-heading">
+        <h2 class="card-title" id="demo-heading">Quick demonstration</h2>
+        <p class="card-text">Try one question the FAQ supports and one it does not.</p>
+        <div class="demo-buttons">
+          <button type="button" class="demo-btn demo-btn-supported" id="demo-supported-btn" data-testid="demo-supported-btn">
+            <span class="demo-tag">Supported</span>
+            <span class="demo-question" id="demo-supported-text"></span>
+          </button>
+          <button type="button" class="demo-btn demo-btn-unsupported" id="demo-unsupported-btn" data-testid="demo-unsupported-btn">
+            <span class="demo-tag">Unsupported</span>
+            <span class="demo-question" id="demo-unsupported-text"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="faq-heading">
+        <h2 class="card-title" id="faq-heading">Browse the FAQ</h2>
+        <p class="card-text">Select any question to ask it in the chat.</p>
+        <div id="faq-browser" data-testid="faq-browser"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer container" data-testid="site-footer">
+    FinHelp is a student demo project. Sample content only &middot; not a real financial service.
+  </footer>
+
+  <!-- Scripts: data first, then matcher, then the app that uses both -->
+  <script src="js/faq-data.js"></script>
+  <script src="js/matcher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

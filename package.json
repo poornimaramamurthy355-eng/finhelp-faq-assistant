@@ -1,0 +1,9 @@
+{
+  "name": "finhelp",
+  "private": true,
+  "description": "FinHelp - Financial Help-Centre Assistant (plain HTML/CSS/JS, no dependencies)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/matcher.test.js"
+  }
+}
